@@ -25,7 +25,7 @@
         <a data-testid="store-header-mobile-toggle" class="nova-nav__toggle lg:hidden" href="#mobile-menu" aria-label="Open-menu"><i class="sicon-menu"></i></a>
         <span class="nova-nav__browse">اكتشف</span>
         <span class="nova-nav__browse-line"></span>
-        <div class="hidden lg:block nova-nav__desktop-menu"><custom-main-menu></custom-main-menu></div>
+        <div class="hidden lg:block nova-nav__desktop-menu"><custom-main-menu data-store-name="{{ store.name }}" data-store-url="{{ store.url }}"></custom-main-menu></div>
       </div>
 
       <a data-testid="store-header-logo" class="nova-nav__brand" href="{{ store.url }}" aria-label="{{ store.name }}">

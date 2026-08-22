@@ -69,21 +69,16 @@ class NavigationMenu extends HTMLElement {
         const menuImage = menu.image ? `<img src="${menu.image}" class="rounded-full" width="48" height="48" alt="${menu.title}" />` : '';
 
         return `
-        <li class="lg:hidden text-sm font-bold" ${menu.attrs}>
+        <li class="lg:hidden nova-drawer__item ${this.hasChildren(menu) ? 'nova-drawer__item--parent' : ''}" ${menu.attrs}>
             ${!this.hasChildren(menu) ? `
-                <a href="${menu.url}" aria-label="${menu.title || 'category'}" class="text-gray-500 ${menu.image ? '!py-3' : ''}" ${menu.link_attrs}>
-                    ${menuImage}
-                    <span>${menu.title || ''}</span>
+                <a href="${menu.url}" aria-label="${menu.title || 'category'}" ${menu.link_attrs}>
+                    <span class="nova-drawer__item-title">${menuImage}<span>${menu.title || ''}</span></span>
+                    <i class="sicon-arrow-left"></i>
                 </a>` :
                 `
-                <span class="${menu.image ? '!py-3' : ''}">
-                    ${menuImage}
-                    ${menu.title}
-                </span>
-                <ul>
-                    <li class="text-sm font-bold">
-                        <a href="${menu.url}" class="text-gray-500">${displayAllText}</a>
-                    </li>
+                <span class="nova-drawer__item-title">${menuImage}<span>${menu.title || ''}</span><i class="sicon-keyboard_arrow_down"></i></span>
+                <ul class="nova-drawer__sub-list">
+                    <li><a href="${menu.url}"><span>${displayAllText}</span><i class="sicon-arrow-left"></i></a></li>
                     ${menu.children.map((subMenu) => this.getMobileMenu(subMenu, displayAllText)).join('')}
                 </ul>
             `}
@@ -263,10 +258,18 @@ class NavigationMenu extends HTMLElement {
     * Render the header menu
     */
     render() {
+        const storeName = this.dataset.storeName || 'NOVA';
+        const storeUrl = this.dataset.storeUrl || '/';
         this.innerHTML =  `
-        <nav id="mobile-menu" class="mobile-menu">
-            <ul class="main-menu">${this.getMenus()}</ul>
-            <button class="btn--close close-mobile-menu sicon-cancel lg:hidden"></button>
+        <nav id="mobile-menu" class="mobile-menu nova-drawer" aria-label="القائمة الرئيسية">
+            <div class="nova-drawer__head">
+                <a href="${storeUrl}" class="nova-drawer__brand"><span>N</span><b>${storeName}</b></a>
+                <button class="nova-drawer__close btn--close close-mobile-menu" aria-label="إغلاق القائمة"><i class="sicon-cancel"></i></button>
+            </div>
+            <div class="nova-drawer__welcome"><span>تسوّق كما تحب</span><strong>كل ما تبحث عنه، في مكان واحد.</strong></div>
+            <div class="nova-drawer__section-title"><span>الأقسام</span><i></i></div>
+            <ul class="main-menu nova-drawer__menu">${this.getMenus()}</ul>
+            <div class="nova-drawer__foot"><span>تجربة تسوّق موثوقة</span><div><i class="sicon-shipping-fast"></i><span>توصيل مريح حتى بابك</span></div></div>
         </nav>
         <button class="btn--close-sm close-mobile-menu sicon-cancel hidden"></button>`;
     }
