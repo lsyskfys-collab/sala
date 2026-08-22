@@ -1,71 +1,49 @@
-{#
-| Variable         | Type    | Description                     |
-|------------------|---------|---------------------------------|
-| cart             | object  |                                 |
-| cart.items_count | int     |                                 |
-| cart.total       | string  | Formatted total ex: "١٠٠ ر.س"   |
-#}
+{# Nova navigation: Salla elements are preserved, old Raed composition is not. #}
 {% set important_links = theme.settings.get('important_links') %}
-<header data-testid="store-header" class="store-header nova-header">
-    <div class="nova-header__notice">
-        <div class="container nova-header__notice-inner">
-            <div class="nova-header__notice-copy">
-                <span class="nova-header__spark">✦</span>
-                <span>مختارات يومية، تجربة شراء أبسط، وتوصيل موثوق إلى بابك</span>
-            </div>
-            <div class="nova-header__notice-tools">
-                {% if store.scope %}
-                    <button class="nova-header__scope" onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})">
-                        <i class="sicon-location"></i><span>{{ store.scope.name }}</span>
-                    </button>
-                {% endif %}
-                {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-                    <salla-localization-modal data-testid="store-header-localization" show-trigger></salla-localization-modal>
-                {% endif %}
-            </div>
-        </div>
+<header data-testid="store-header" class="store-header nova-nav">
+  <div class="nova-nav__utility">
+    <div class="container nova-nav__utility-inner">
+      <div class="nova-nav__utility-start">
+        {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+          <salla-localization-modal data-testid="store-header-localization" show-trigger></salla-localization-modal>
+        {% endif %}
+        {% if store.scope %}
+          <button class="nova-nav__location" onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})"><i class="sicon-location"></i>{{ store.scope.name }}</button>
+        {% endif %}
+      </div>
+      <p>أهلاً بك في <b>{{ store.name }}</b> — اختيارات منتقاة ليومك</p>
+      <div class="nova-nav__utility-end">
+        <salla-contacts data-testid="store-header-contacts" is-header></salla-contacts>
+        {% if important_links %}<salla-menu data-testid="store-header-topnav" source="footer" topnav></salla-menu>{% endif %}
+      </div>
     </div>
+  </div>
 
-    <div class="nova-header__masthead">
-        <div class="container nova-header__masthead-grid">
-            <div class="nova-header__quick-links">
-                <a data-testid="store-header-mobile-toggle" class="nova-header__menu-trigger lg:hidden" href="#mobile-menu" aria-label="Open-menu">
-                    <i class="sicon-menu"></i><span>القائمة</span>
-                </a>
-                <salla-contacts data-testid="store-header-contacts" is-header></salla-contacts>
-                {% if important_links %}
-                    <salla-menu data-testid="store-header-topnav" source="footer" topnav></salla-menu>
-                {% endif %}
-            </div>
+  <div class="nova-nav__main">
+    <div class="container nova-nav__main-inner">
+      <div class="nova-nav__side nova-nav__side--menu">
+        <a data-testid="store-header-mobile-toggle" class="nova-nav__toggle lg:hidden" href="#mobile-menu" aria-label="Open-menu"><i class="sicon-menu"></i></a>
+        <span class="nova-nav__browse">اكتشف</span>
+        <span class="nova-nav__browse-line"></span>
+        <div class="hidden lg:block nova-nav__desktop-menu"><custom-main-menu></custom-main-menu></div>
+      </div>
 
-            <a data-testid="store-header-logo" class="nova-header__brand" href="{{ store.url }}" aria-label="{{ store.name }}">
-                <span class="nova-header__brand-mark">N</span>
-                <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo|cdn(220) }}" alt="{{ store.name }} logo">
-                {% if is_page('index') %}<h1 class="sr-only">{{ store.name }}</h1>{% else %}<h2 class="sr-only">{{ store.name }}</h2>{% endif %}
-            </a>
+      <a data-testid="store-header-logo" class="nova-nav__brand" href="{{ store.url }}" aria-label="{{ store.name }}">
+        <img fetchpriority="high" loading="eager" src="{{ store.logo|cdn(220) }}" alt="{{ store.name }} logo">
+        {% if is_page('index') %}<h1 class="sr-only">{{ store.name }}</h1>{% else %}<h2 class="sr-only">{{ store.name }}</h2>{% endif %}
+      </a>
 
-            <div class="nova-header__actions">
-                <salla-user-menu data-testid="store-header-user-menu" avatar-only show-header show-trigger></salla-user-menu>
-                <salla-cart-summary data-testid="store-header-cart" class="nova-header__cart">
-                    <i slot="icon" class="sicon-shopping-bag"></i>
-                </salla-cart-summary>
-            </div>
-        </div>
+      <div class="nova-nav__side nova-nav__side--actions">
+        <salla-user-menu data-testid="store-header-user-menu" avatar-only show-header show-trigger></salla-user-menu>
+        <salla-cart-summary data-testid="store-header-cart" class="nova-nav__cart"><i slot="icon" class="sicon-shopping-bag"></i></salla-cart-summary>
+      </div>
     </div>
+  </div>
 
-    <div class="nova-header__nav-shell">
-        <div class="container nova-header__nav-grid">
-            <div class="nova-header__menu-wrap">
-                <span class="nova-header__browse-label">تسوّق حسب الفئة</span>
-                <custom-main-menu></custom-main-menu>
-            </div>
-            <div class="nova-header__search-wrap">
-                <salla-search data-testid="store-header-search" inline oval height="46"></salla-search>
-            </div>
-            <div class="nova-header__delivery hidden xl:flex">
-                <i class="sicon-shipping-fast {{ theme.is_rtl ? 'flip-x':'' }}"></i>
-                <salla-bullet-delivery-tag></salla-bullet-delivery-tag>
-            </div>
-        </div>
+  <div class="nova-nav__search-band">
+    <div class="container nova-nav__search-inner">
+      <div class="nova-nav__search"><salla-search data-testid="store-header-search" inline oval height="48"></salla-search></div>
+      <div class="nova-nav__promise"><i class="sicon-shipping-fast {{ theme.is_rtl ? 'flip-x':'' }}"></i><salla-bullet-delivery-tag></salla-bullet-delivery-tag></div>
     </div>
+  </div>
 </header>

@@ -1,14 +1,74 @@
 {#
-| Variable         | Type       | Description                                                         |
-|------------------|------------|---------------------------------------------------------------------|
-| page             | object     |                                                                     |
-| page.title       | string     | *could be html                                                      |
-| page.slug        | string     | ex: "cat.show"                                                      |
+| Variable         | Type    | Description                                 |
+|------------------|---------|---------------------------------------------|
+| page             | object  |                                             |
 #}
 {% extends "layouts.master" %}
 {% block content %}
-    {% component home %}
+  <main class="nova-home">
+    <section class="nova-home__hero container">
+      <div class="nova-home__hero-copy">
+        <span class="nova-home__kicker">NOVA / DAILY EDITS</span>
+        <h1>اختيارات<br><em>تشبهك.</em></h1>
+        <p>متجر عصري يختصر طريقك إلى القطع التي تستحق مكانًا في يومك.</p>
+        <div class="nova-home__hero-actions">
+          <a href="#nova-products" class="nova-button nova-button--solid">اكتشف الجديد <i class="sicon-arrow-left"></i></a>
+          <a href="#nova-story" class="nova-button nova-button--line">قصة الموسم</a>
+        </div>
+        <div class="nova-home__hero-stats">
+          <div><b>01</b><span>مختارات موسمية</span></div>
+          <div><b>24h</b><span>تحديثات مستمرة</span></div>
+          <div><b>100%</b><span>شراء آمن</span></div>
+        </div>
+      </div>
+      <div class="nova-home__hero-stage" aria-hidden="true">
+        <span class="nova-home__orb nova-home__orb--large"></span>
+        <span class="nova-home__orb nova-home__orb--small"></span>
+        <div class="nova-home__hero-word">NOVA</div>
+        <div class="nova-home__hero-ticket"><span>CURATED</span><b>01 / 24</b></div>
+        <div class="nova-home__hero-note">كل قطعة تبدأ<br>بفكرة بسيطة.</div>
+      </div>
+    </section>
+
+    <section class="nova-home__service-band">
+      <div class="container nova-home__service-grid">
+        <article><i class="sicon-shipping-fast {{ theme.is_rtl ? 'flip-x':'' }}"></i><div><b>توصيل مرن</b><span>نصل إليك بالطريقة المناسبة</span></div></article>
+        <article><i class="sicon-shield"></i><div><b>دفع مطمئن</b><span>خيارات دفع موثوقة وآمنة</span></div></article>
+        <article><i class="sicon-refresh"></i><div><b>تجربة مريحة</b><span>إدارة طلبك بسهولة من حسابك</span></div></article>
+      </div>
+    </section>
+
+    <section id="nova-story" class="nova-home__story container">
+      <div class="nova-home__story-label"><span>MANIFESTO</span><span>01 — 03</span></div>
+      <div class="nova-home__story-copy"><p>لا نملأ الصفحة بالضجيج. نصنع مساحة واضحة لاكتشاف ما تحبه، ثم نترك المنتجات تتحدث عن نفسها.</p></div>
+      <div class="nova-home__story-cards">
+        <article class="nova-home__story-card nova-home__story-card--dark"><span>01</span><h3>اختيار<br>واعي</h3><i class="sicon-star"></i></article>
+        <article class="nova-home__story-card nova-home__story-card--clay"><span>02</span><h3>تصميم<br>هادئ</h3><i class="sicon-magic"></i></article>
+        <article class="nova-home__story-card nova-home__story-card--sage"><span>03</span><h3>تجربة<br>سلسة</h3><i class="sicon-check-circle"></i></article>
+      </div>
+    </section>
+
+    <section id="nova-products" class="nova-home__catalog">
+      <div class="container">
+        <header class="nova-home__catalog-header">
+          <div><span class="nova-home__kicker">THIS WEEK</span><h2>وصل حديثًا</h2></div>
+          <p>قطع اختيرت لتتحرك مع إيقاع يومك، وتمنحك أكثر من خيار واحد للظهور.</p>
+        </header>
+        <salla-products-list data-testid="nova-home-latest-products" source="latest"></salla-products-list>
+      </div>
+    </section>
+
+    <section class="nova-home__category-ribbon container">
+      <a href="#nova-products"><span>الاختيارات اليومية</span><i class="sicon-arrow-left"></i></a>
+      <a href="#nova-products"><span>أيقونات الموسم</span><i class="sicon-arrow-left"></i></a>
+      <a href="#nova-products"><span>هدايا بلا مناسبة</span><i class="sicon-arrow-left"></i></a>
+    </section>
+
+    <div class="nova-home__merchant-blocks">
+      {% component home %}
+    </div>
+  </main>
 {% endblock %}
 {% block scripts %}
-    <script defer src="{{ 'home.js' | asset }}"></script>
+  <script defer src="{{ 'home.js' | asset }}"></script>
 {% endblock %}
