@@ -10,8 +10,7 @@
 | limit                 | int       | Number of products to be shown                                   |
 #}
 
-<section data-testid="store-home-products-slider" id="best-offers-{{ position }}-slider" class="s-block s-block--best-offers nova-home-shelf container overflow-hidden">
-  <div class="nova-home-shelf__meta"><span>اختيار {{ '%02d'|format(position + 1) }}</span><span>موسم Nova</span></div>
+<section data-testid="store-home-products-slider" id="best-offers-{{ position }}-slider" class="s-block s-block--best-offers nova-dynamic-section nova-dynamic-section--products container overflow-hidden">
   {% if products|length %}
     <salla-products-slider
             data-testid="store-home-products-slider-widget"

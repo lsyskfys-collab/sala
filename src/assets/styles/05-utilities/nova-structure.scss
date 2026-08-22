@@ -407,3 +407,31 @@ body { background: var(--nova-paper); color: var(--nova-ink); }
 .nova-drawer__foot div { display: flex; align-items: center; gap: .55rem; font-size: .78rem; }
 .nova-drawer__foot i { color: #d4dd78; }
 @media (max-width: 1023px) { .nova-nav__main-inner { min-height: 76px; } .nova-nav__brand { width: 142px; height: 48px; } .nova-nav__brand img { max-width: 136px; max-height: 46px; } .nova-nav__toggle { width: 40px; height: 40px; border: 0; border-radius: 12px; background: #e6f0e6; color: #164e43; } }
+
+/* Dynamic home only: every block is owned, ordered and populated by Salla. */
+.nova-dynamic-home { overflow: hidden; padding-top: 1.5rem; background: #fcfbf7; }
+.nova-dynamic-home > .s-block, .nova-dynamic-home .s-block { margin-bottom: clamp(3.5rem, 7vw, 7rem); }
+.nova-dynamic-home .s-block__title { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.3rem, 3vw, 2.3rem); padding-top: .9rem; border-top: 1px solid #dfe5dd; }
+.nova-dynamic-home .s-block__title h2 { margin: 0; color: #17251f; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.2rem, 4.7vw, 5rem); line-height: .9; letter-spacing: -.065em; }
+.nova-dynamic-home .s-block__title h2::before { content: 'NOVA / '; color: #d46946; font-family: var(--font-main); font-size: .58rem; font-weight: 900; letter-spacing: .12em; vertical-align: top; }
+.nova-dynamic-home .s-block__title .right-side, .nova-dynamic-home .s-block__title > div:first-child { min-width: 0; }
+.nova-dynamic-home .s-block__title .tabs { align-self: center; }
+.nova-dynamic-home .s-block__title .tabs salla-button { --salla-button-color: #486056; --salla-button-background-color: transparent; font-size: .74rem; }
+.nova-dynamic-home .s-block--latest-products { padding-top: clamp(1rem, 3vw, 2.5rem); }
+.nova-dynamic-home .s-block--latest-products salla-products-list { display: block; }
+.nova-dynamic-home .s-block--latest-products .s-products-list-wrapper, .nova-dynamic-home .s-block--latest-products .products-list { display: grid !important; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.2rem; }
+.nova-dynamic-home .s-block--best-offers, .nova-dynamic-home .s-block--special-products { padding: clamp(1.1rem, 3vw, 2.5rem); border-radius: 1.35rem; background: #f0f4ee; }
+.nova-dynamic-home .s-block--best-offers .s-block__title, .nova-dynamic-home .s-block--special-products .s-block__title { border-color: rgba(22,78,67,.18); }
+.nova-dynamic-home .s-block--special-products .tabs-wrapper { min-height: 0; }
+.nova-dynamic-home .s-block--special-products .tabs__item { gap: 1.15rem; }
+.nova-dynamic-home .s-block--fixed-banner .fixed-banner, .nova-dynamic-home .s-block--fixed-banner .banner-entry { overflow: hidden; border-radius: 1.3rem; }
+.nova-dynamic-home .s-block--square-photos .square-banners, .nova-dynamic-home .s-block--enhanced-square-banners .square-banners { gap: 1rem; }
+.nova-dynamic-home .s-block--square-photos .square-banner, .nova-dynamic-home .s-block--enhanced-square-banners .square-banner { overflow: hidden; border-radius: 1.15rem; }
+.nova-dynamic-home .s-block--main-links { padding: 1.2rem; border: 1px solid #dfe5dd; border-radius: 1.15rem; background: #fff; }
+.nova-dynamic-home .s-block--main-links .main-links { gap: .65rem; }
+.nova-dynamic-home .s-block--main-links .main-link { min-height: 104px; border-radius: .85rem; background: #f5f6f2; }
+.nova-dynamic-home .s-block--photos-slider .swiper-slide, .nova-dynamic-home .s-block--enhanced-slider .swiper-slide { border-radius: 1.35rem; overflow: hidden; }
+.nova-dynamic-home .s-block--store-features { padding: 1.5rem; border-radius: 1.25rem; background: #17251f; color: white; }
+.nova-dynamic-home .s-block--store-features .s-block__title { border-color: rgba(255,255,255,.15); }
+.nova-dynamic-home .s-block--store-features .s-block__title h2, .nova-dynamic-home .s-block--store-features .feature__title { color: white; }
+@media (max-width: 760px) { .nova-dynamic-home .s-block__title h2 { font-size: 2.55rem; } .nova-dynamic-home .s-block--latest-products .s-products-list-wrapper, .nova-dynamic-home .s-block--latest-products .products-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; } .nova-dynamic-home .s-block--best-offers, .nova-dynamic-home .s-block--special-products { border-radius: 0; padding-inline: 1rem; } }
