@@ -49,24 +49,27 @@
 
 {% extends "layouts.master" %}
 {% block content %}
-    <div class="container">
+    <div class="container nova-cart">
         {# add breadcumbs container in pages to make a space in case breadcrumbs is off #}
         <nav class="breadcrumbs w-full py-5">
             <salla-breadcrumb></salla-breadcrumb>
         </nav>
-        <h1 class="sr-only">{{ trans('blocks.header.cart') }}</h1>
+        <header class="nova-cart__heading">
+            <div><span class="nova-cart__eyebrow">خطوتك الأخيرة</span><h1>{{ trans('blocks.header.cart') }}</h1></div>
+            <a class="nova-cart__continue" href="{{ link('/') }}">متابعة التسوق <i class="sicon-arrow-left"></i></a>
+        </header>
         <salla-conditional-offer data-testid="store-cart-conditional-offer"></salla-conditional-offer>
-        <div class="pt-5 flex flex-col items-start lg:flex-row pb-32 lg:pb-20">
-            <div class="main-content w-full lg:w-[calc(100%-384px)]">
+        <div class="nova-cart__layout">
+            <main class="nova-cart__items">
                 {% hook 'cart:items.start' %}
 
                 {% for item in cart.items %}
                     <form onchange="salla.form.onChange('cart.updateItem', event)" id="item-{{ item.id }}">
-                        <section data-testid="store-cart-item-{{ item.id }}" class="cart-item bg-white p-5 xs:p-7 rounded-md mb-5 relative">
+                        <section data-testid="store-cart-item-{{ item.id }}" class="cart-item nova-cart__item">
                             <input type="hidden" name="id" value="{{ item.id }}">
                                 <!-- product -->
-                                <div class="md:flex rtl:space-x-reverse md:space-x-12 items-start justify-between mb-8 last:mb-0">
-                                    <div class="flex flex-1 rtl:space-x-reverse space-x-4">
+                                <div class="nova-cart__item-main">
+                                    <div class="nova-cart__product-info">
                                         <a href="{{ item.url }}" class="relative overflow-hidden shrink-0">
                                             {% if loop.first %}
 												<img src="{{ item.product_image }}"
@@ -114,7 +117,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="border-t border-b border-gray-200 py-3 md:p-0 md:border-none mt-5 md:mt-0 flex gap-8 justify-between items-center md:items-start">
+                                    <div class="nova-cart__item-controls">
                                         {% if item.type == 'donating' %}
                                             <span></span>
                                         {% elseif item.is_hidden_quantity %}
@@ -168,14 +171,14 @@
                 <salla-offer data-testid="store-cart-offer"></salla-offer>
                 
                 {% hook 'cart:items.end' %}
-            </div>
+            </main>
 
             {% hook 'cart:summary.start' %}
 
             <!-- sidebar -->
             {% if cart.items|length %}
-                <div class="sticky top-24 w-full lg:w-96 rtl:lg:mr-8 ltr:lg:ml-8">
-                    <div class="shadow-default bg-white p-5 xs:p-7 rounded-md mb-5 relative {{ cart.free_shipping_bar ? '' : 'hidden' }}" id="free-shipping">
+                <aside class="nova-cart__summary">
+                    <div class="nova-cart__shipping-note {{ cart.free_shipping_bar ? '' : 'hidden' }}" id="free-shipping">
                         <div class="flex rtl:space-x-reverse space-x-3 items-center">
                             <i class="bg-primary text-white rounded-icon sicon-shipping-fast {{ theme.is_rtl ? 'flip-x':'' }}"></i>
                             {% set is_free=cart.free_shipping_bar.has_free_shipping %}
@@ -210,7 +213,7 @@
                     </div>
 
                     {% if store.settings.cart.apply_coupon_enabled %}
-                        <div class="shadow-default bg-white px-5 xs:px-7 rounded-md mt-5 lg:mt-0 mb-5 relative">
+                        <div class="nova-cart__coupon">
                             {% hook 'cart:coupon.start' %}
                             <salla-cart-coupons data-testid="store-cart-coupons"></salla-cart-coupons>
                             {% hook 'cart:coupon.end' %}
@@ -224,7 +227,7 @@
 
                      <!-- Tiered Offer Component -->
                     <salla-tiered-offer data-testid="store-cart-tiered-offer"></salla-tiered-offer>
-                </div>
+                </aside>
             {% endif %}
         </div>
     </div>
