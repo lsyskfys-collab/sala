@@ -1,72 +1,37 @@
-<footer data-testid="store-footer" class="store-footer">
-	<div aria-label="footer" class="store-footer__inner">
-		<div class="container grid grid-col-1 lg:grid-cols-6 gap-8 lg:gap-6">
-			<div class="lg:col-span-2 rtl:lg:pl-20 ltr:lg:pr-20">
-				<a href="{{ link('/') }}" class="flex items-center m-0">
-					<h3>{{store.name}}</h3>
-				</a>
-				{% if store.description %}
-					<div class="max-w-sm leading-6 mb-6">
-						{{ store.description|raw }}
-          </div>
-				{% endif %}
+<footer data-testid="store-footer" class="store-footer nova-footer">
+  <div class="nova-footer__top">
+    <div class="container nova-footer__top-inner">
+      <span>ابقَ قريبًا من الجديد</span>
+      <p>كل ما يلزمك لتسوّق أخف، أوضح، وأقرب لذوقك.</p>
+      <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">إلى الأعلى <i class="sicon-arrow-up"></i></a>
+    </div>
+  </div>
+  <div class="container nova-footer__grid">
+    <section class="nova-footer__brand">
+      <a href="{{ link('/') }}" class="nova-footer__name">{{ store.name }}</a>
+      {% if store.description %}<div class="nova-footer__description">{{ store.description|raw }}</div>{% endif %}
+      <salla-social data-testid="store-footer-social" class="nova-footer__social"></salla-social>
+    </section>
 
-				<div class="hidden lg:block">
-					<salla-social data-testid="store-footer-social" class="block mb-6"></salla-social>
-				</div>
+    <section class="nova-footer__links">
+      <span class="nova-footer__label">اكتشف</span>
+      <salla-menu data-testid="store-footer-menu" source="footer" with-cookie-preferences></salla-menu>
+    </section>
 
-		<div class="flex gap-4">
-		  {# trust badges #}
-		  <salla-trust-badges data-testid="store-footer-trust-badges" {% if theme.settings.get('footer_is_dark') %} dark {% endif %}></salla-trust-badges>
-          {# vat #}
-          {% if store.settings.tax.number %}
-            <div class="flex rtl:space-x-reverse space-x-2 items-end">
-              {% if store.settings.tax.certificate %}
-                <a class="load-img-onclick" data-modal-id="modal-value-tax" href="#/" alt="{{ store.settings.tax.number }}">
-                  <img width="40" height="50" src="{{'images/tax.png' | cdn(70,70)}}" loading="lazy" class="w-10 rounded-sm hover:opacity-80 transition-opacity" alt="value added tax">
-                </a>
-              {% endif %}
-              <div>
-                <p class="text-sm text-text-grey mb-1">{{ trans('common.elements.tax_number') }}</p>
-                <b class="text-sm">{{ store.settings.tax.number }}</b>
-              </div>
-            </div>
+    <section class="nova-footer__contact">
+      <span class="nova-footer__label">تواصل معنا</span>
+      <salla-contacts data-testid="store-footer-contacts"></salla-contacts>
+    </section>
 
-            {% if store.settings.tax.certificate %}
-              <salla-modal data-testid="store-footer-tax-modal" sub-title-first sub-title="{{ trans('common.elements.tax_number') }}" modal-title="{{ store.settings.tax.number }}" id="modal-value-tax">
-                <div class="flex justify-center max-w-full">
-                  <img class="w-full" loading="lazy"
-                  data-src="{{ store.settings.tax.certificate }}"
-                  alt="{{ store.settings.tax.number }}"/>
-                </div>
-              </salla-modal>
-            {% endif %}
-          {% endif %}
-        </div>
-        </div>
-
-			<div>
-				<h3>{{ trans('blocks.footer.pages_links') }}</h3>
-				<salla-menu data-testid="store-footer-menu" source="footer" with-cookie-preferences></salla-menu>
-			</div>
-
-			<div>
-				<salla-contacts data-testid="store-footer-contacts"></salla-contacts>
-
-				<div class="lg:hidden contact-social">
-					<salla-social data-testid="store-footer-social-mobile"></salla-social>
-				</div>
-			</div>
-
-			<salla-apps-icons data-testid="store-footer-apps" class="lg:col-span-2 rtl:lg:pr-20 ltr:lg:pl-20"></salla-apps-icons>
-
-		</div>
-	</div>
-
-	<div class="md:flex items-center justify-between py-4 container text-center">
-		<span class="text-sm copyright-text">{% hook copyright %}</span>
-		<salla-payments data-testid="store-footer-payments"></salla-payments>
-	</div>
-</div>
-
-<span class="hidden bottom-2 rtl:pl-24 ltr:pr-24 md:grid-cols-3 opacity-40"></span></footer>
+    <section class="nova-footer__tools">
+      <span class="nova-footer__label">التطبيقات والدفع</span>
+      <salla-apps-icons data-testid="store-footer-apps"></salla-apps-icons>
+      <salla-trust-badges data-testid="store-footer-trust-badges" class="nova-footer__trust" {% if theme.settings.get('footer_is_dark') %} dark {% endif %}></salla-trust-badges>
+    </section>
+  </div>
+  <div class="container nova-footer__bottom">
+    <span class="copyright-text">{% hook copyright %}</span>
+    <salla-payments data-testid="store-footer-payments"></salla-payments>
+    {% if store.settings.tax.number %}<span class="nova-footer__tax">{{ trans('common.elements.tax_number') }} {{ store.settings.tax.number }}</span>{% endif %}
+  </div>
+</footer>

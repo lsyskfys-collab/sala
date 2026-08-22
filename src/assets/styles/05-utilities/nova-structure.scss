@@ -328,3 +328,24 @@ body { background: var(--nova-paper); color: var(--nova-ink); }
 .nova-home .s-product-card-wishlist-btn, .s-block .s-product-card-wishlist-btn { top: .7rem !important; right: auto !important; left: .7rem !important; z-index: 3; }
 .nova-home .s-product-card-wishlist-btn button, .s-block .s-product-card-wishlist-btn button { width: 34px !important; height: 34px !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: rgba(255,255,255,.92) !important; box-shadow: none !important; }
 .nova-home .s-product-card-promotion-title, .s-block .s-product-card-promotion-title { top: .8rem !important; right: .8rem !important; left: auto !important; padding: .35rem .55rem !important; border-radius: 100px !important; background: var(--nova-clay) !important; color: white !important; font-size: .63rem !important; }
+
+/* Nova footer replaces the former multi-column Raed footer. */
+.nova-footer { margin-top: clamp(4rem, 9vw, 9rem); color: #f6f3ed; background: var(--nova-ink); }
+.nova-footer__top { border-bottom: 1px solid rgba(255,255,255,.14); }
+.nova-footer__top-inner { min-height: 126px; display: grid; grid-template-columns: .38fr 1fr auto; align-items: center; gap: 2rem; }
+.nova-footer__top span, .nova-footer__label { color: #d6dd77; font-size: .66rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.nova-footer__top p { margin: 0; font-family: Georgia, serif; font-size: clamp(1.4rem, 2.4vw, 2.35rem); line-height: 1.1; }
+.nova-footer__top a { display: inline-flex; align-items: center; gap: .5rem; padding-bottom: .3rem; border-bottom: 1px solid currentColor; font-size: .8rem; font-weight: 800; }
+.nova-footer__grid { display: grid; grid-template-columns: 1.25fr .8fr .8fr 1fr; gap: 2rem; padding-top: clamp(3rem, 6vw, 5.5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.nova-footer__brand { max-width: 29ch; }
+.nova-footer__name { display: inline-block; margin-bottom: 1.2rem; color: #fff; font-family: Georgia, serif; font-size: clamp(2.3rem, 4vw, 4rem); letter-spacing: -.08em; }
+.nova-footer__description { color: rgba(255,255,255,.62); font-size: .83rem; line-height: 1.9; }
+.nova-footer__social { display: block; margin-top: 1.55rem; }
+.nova-footer__links, .nova-footer__contact, .nova-footer__tools { display: grid; align-content: start; gap: 1.2rem; }
+.nova-footer .s-menu-footer, .nova-footer .s-contacts-list { display: grid; gap: .7rem; margin: 0; }
+.nova-footer .s-menu-footer a, .nova-footer .s-contacts-list a { color: rgba(255,255,255,.72); font-size: .8rem; }
+.nova-footer__tools salla-apps-icons, .nova-footer__trust { display: block; max-width: 220px; }
+.nova-footer__bottom { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.55); font-size: .7rem; }
+.nova-footer__tax { white-space: nowrap; }
+@media (max-width: 850px) { .nova-footer__top-inner { grid-template-columns: 1fr; padding: 2rem 1rem; gap: .8rem; } .nova-footer__grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 520px) { .nova-footer__grid { grid-template-columns: 1fr; padding-inline: 1rem; } .nova-footer__bottom { flex-direction: column; align-items: start; justify-content: center; padding: 1rem; } }
